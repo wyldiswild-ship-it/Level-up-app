@@ -1,0 +1,30 @@
+
+import React, { useState } from "react";
+
+export default function App() {
+  const [text, setText] = useState("");
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  async function critique() {
+    if (!text.trim()) return;
+
+    setLoading(true);
+    setResult(null);
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/critique",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ text })
+        }
+      );
+
+      const data = await response.json();
+      setResult(data);
+    } catch (error) {
+      alert("
